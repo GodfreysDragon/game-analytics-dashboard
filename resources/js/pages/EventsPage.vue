@@ -76,7 +76,7 @@ if (game.value) api.get(`/games/${game.value.id}/events/catalog`).then((r) => (c
     <div class="space-y-5">
         <p v-if="error" class="card p-4 text-sm text-bad" role="alert">Couldn't load events: {{ error.message }}</p>
 
-        <ChartCard title="Daily volume" :loading="loading">
+        <ChartCard title="Daily volume" :loading="loading" :export-disabled="!game || !!error || !trendSeries[0]?.points.length">
             <template #subtitle>Up to {{ MAX_TRENDS }} events. Pick them in the table below.</template>
             <LineChart v-if="trendSeries.length" :series="trendSeries" :format="number" :height="240" aria-label="Daily event counts for the selected events" />
             <template #table>

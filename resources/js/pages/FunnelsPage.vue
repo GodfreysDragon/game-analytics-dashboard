@@ -187,6 +187,7 @@ watch(() => draft.steps.length, (n) => n > MAX_STEPS && draft.steps.splice(MAX_S
                 :title="draft.name || 'Untitled funnel'"
                 :subtitle="`Ordered steps within ${minutesLabel(data.window_minutes)} of entering · entries ${data.range.from} to ${data.range.to}${state.platform ? ` · ${state.platform}` : ''}${previous ? ` · ticks mark ${data.comparison.range.from} to ${data.comparison.range.to}` : ''}`"
                 :loading="loading"
+                :export-disabled="!game || !definitionValid || !!error || !data.steps.length"
             >
                 <template #actions>
                     <label class="flex cursor-pointer items-center gap-1.5 text-xs text-ink-2">

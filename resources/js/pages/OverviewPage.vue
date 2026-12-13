@@ -52,7 +52,7 @@ const totalRevenue = computed(() => kpis.value.revenue?.value ?? 0);
             />
         </div>
 
-        <ChartCard v-if="data" title="Daily active players" :subtitle="`${longDate(data.range.from)} – ${longDate(data.range.to)} (UTC). Today is still in progress.`" :loading="loading">
+        <ChartCard v-if="data" title="Daily active players" :subtitle="`${longDate(data.range.from)} – ${longDate(data.range.to)} (UTC). Today is still in progress.`" :loading="loading" :export-disabled="!game || !!error || !data.series.dau.length">
             <LineChart :series="dauSeries" :format="number" area aria-label="Daily active players over time" />
             <template #table>
                 <table class="data-table">
@@ -70,7 +70,7 @@ const totalRevenue = computed(() => kpis.value.revenue?.value ?? 0);
         </ChartCard>
 
         <div v-if="data" class="grid gap-5 lg:grid-cols-2">
-            <ChartCard title="New players per day" :subtitle="`${number(totalNew, { exact: true })} first seen in range`" :loading="loading">
+            <ChartCard title="New players per day" :subtitle="`${number(totalNew, { exact: true })} first seen in range`" :loading="loading" :export-disabled="!game || !!error || !data.series.new_players.length">
                 <ColumnChart :points="data.series.new_players" :format="number" aria-label="New players per day" />
                 <template #table>
                     <table class="data-table">
@@ -80,7 +80,7 @@ const totalRevenue = computed(() => kpis.value.revenue?.value ?? 0);
                 </template>
             </ChartCard>
 
-            <ChartCard title="Revenue per day" :subtitle="`${money(totalRevenue)} from purchase events`" :loading="loading">
+            <ChartCard title="Revenue per day" :subtitle="`${money(totalRevenue)} from purchase events`" :loading="loading" :export-disabled="!game || !!error || !data.series.revenue.length">
                 <ColumnChart :points="data.series.revenue" :format="(v) => money(v, { cents: false })" aria-label="Revenue per day" />
                 <template #table>
                     <table class="data-table">

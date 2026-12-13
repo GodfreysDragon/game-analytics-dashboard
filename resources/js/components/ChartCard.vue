@@ -1,15 +1,24 @@
 <script setup>
 import { ref } from 'vue';
+import { downloadTableCsv } from '../lib/tableCsv.js';
 
-defineProps({
+const props = defineProps({
     title: { type: String, required: true },
     subtitle: { type: String, default: '' },
     loading: { type: Boolean, default: false },
     /** Hide the chart/table switch when the card has no table twin. */
     tableToggle: { type: Boolean, default: true },
+    /** Disable exports when the parent report has no current rows. */
+    exportDisabled: { type: Boolean, default: false },
 });
 
 const showTable = ref(false);
+const tableView = ref(null);
+
+function download() {
+    if (!props.tableToggle || !showTable.value || props.loading || props.exportDisabled) return;
+    downloadTableCsv(tableView.value?.querySelector('table'), props.title);
+}
 </script>
 
 <template>
@@ -21,7 +30,7 @@ const showTable = ref(false);
                     <slot name="subtitle">{{ subtitle }}</slot>
                 </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <slot name="actions" />
                 <div v-if="tableToggle" class="flex rounded-lg border border-line p-0.5 text-xs" role="group" aria-label="View as">
                     <button
@@ -43,10 +52,19 @@ const showTable = ref(false);
                         Table
                     </button>
                 </div>
+                <button
+                    v-if="tableToggle && showTable && $slots.table"
+                    type="button"
+                    class="btn !px-2 !py-0.5 text-xs"
+                    :disabled="loading || exportDisabled"
+                    @click="download"
+                >
+                    Download CSV
+                </button>
             </div>
         </header>
         <div class="transition-opacity" :class="loading ? 'opacity-50' : ''" :aria-busy="loading">
-            <div v-if="showTable && $slots.table" class="max-h-96 overflow-auto">
+            <div v-if="showTable && $slots.table" ref="tableView" class="max-h-96 overflow-auto">
                 <slot name="table" />
             </div>
             <slot v-else />
