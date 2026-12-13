@@ -61,7 +61,7 @@ const curve = computed(() => [
             <RetentionHeatmap v-if="data" :cohorts="data.cohorts" :average="data.average" :max-day="data.max_day" />
         </ChartCard>
 
-        <ChartCard v-if="data && curve[0].points.length" title="Retention curve" subtitle="Weighted average of every cohort old enough to observe each day" :loading="loading">
+        <ChartCard v-if="data && curve[0].points.length" title="Retention curve" subtitle="Weighted average of every cohort old enough to observe each day" :loading="loading" :export-disabled="!game || !!error">
             <LineChart
                 :series="curve"
                 :format="(v) => percent(v, 0)"
